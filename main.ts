@@ -51,7 +51,9 @@ posts.forEach((entry, i) => {
   handles.add(m[1].toLowerCase());
   if (ids.has(m[2])) fail(`status ${m[2]} listed twice`);
   ids.add(m[2]);
-  if (BigInt(m[2]) < FLOOR) fail(`status ${m[2]} below pool floor`);
+  if (BigInt(m[2]) < FLOOR) {
+    fail(`status ${m[2]} below pool floor ${FLOOR}`);
+  }
 });
 if (handles.size !== 1) fail(`expected one handle, saw ${handles.size}`);
 
